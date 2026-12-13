@@ -40,6 +40,65 @@ def discord_news_parts(value: str):
 
 templates.env.globals["discord_news_parts"] = discord_news_parts
 
+def discord_news_html(value: str, names=None, inline=False):
+    """Render a deliberately limited Discord dialect, escaping all user text."""
+    import re
+    from markupsafe import Markup, escape
+
+    names = names or {}
+    token = re.compile(r"(<a?:[A-Za-z0-9_]{2,32}:\d{17,20}>|<@!?\d{15,22}>|\x60[^\x60\n]+\x60|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|\*[^*\n]+\*|_[^_\n]+_)")
+
+    def render(text, depth=0):
+        if depth >= 5:
+            return str(escape(text))
+        out = []
+        for piece in token.split(text):
+            if not piece:
+                continue
+            emoji = re.fullmatch(r"<(a?):([A-Za-z0-9_]{2,32}):(\d{17,20})>", piece)
+            mention = re.fullmatch(r"<@!?(\d{15,22})>", piece)
+            if emoji:
+                animated, name, ident = emoji.groups()
+                ext = "gif" if animated else "png"
+                out.append(f'<img src="https://cdn.discordapp.com/emojis/{ident}.{ext}?size=48" alt=":{name}:" width="24" height="24" style="display:inline-block;vertical-align:middle;object-fit:contain" loading="lazy">')
+            elif mention:
+                ident = mention.group(1)
+                label = names.get(ident) or "Discord member"
+                out.append('<span style="font-weight:600">@' + str(escape(label)) + '</span>')
+            elif token.fullmatch(piece):
+                if piece.startswith("\x60"):
+                    out.append("<code>" + str(escape(piece[1:-1])) + "</code>")
+                else:
+                    marker = piece[:2] if piece.startswith(("**", "__", "~~")) else piece[:1]
+                    tag = {"**":"strong", "__":"u", "~~":"del", "*":"em", "_":"em"}[marker]
+                    out.append("<" + tag + ">" + render(piece[len(marker):-len(marker)], depth+1) + "</" + tag + ">")
+            else:
+                out.append(str(escape(piece)))
+        return "".join(out)
+
+    if inline:
+        return Markup(render(value or ""))
+    blocks = []
+    for line in (value or "").splitlines():
+        if not line.strip():
+            blocks.append('<div aria-hidden="true" style="height:.8em"></div>')
+            continue
+        heading = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if heading:
+            tag = "h" + str(len(heading.group(1)) + 2)
+            blocks.append(f'<{tag} style="font-weight:700;line-height:1.3;margin:.4em 0">' + render(heading.group(2)) + f'</{tag}>')
+        elif line.startswith("-# "):
+            blocks.append('<div style="font-size:.82em;opacity:.8;line-height:1.5">' + render(line[3:]) + '</div>')
+        elif line.startswith("> "):
+            blocks.append('<div style="border-left:3px solid currentColor;padding-left:.8em;margin:.2em 0">' + render(line[2:]) + '</div>')
+        else:
+            blocks.append('<div>' + render(line) + '</div>')
+    return Markup("".join(blocks))
+
+
+templates.env.globals["discord_news_html"] = discord_news_html
+
+
 
 def published_news(db: Session):
     """Read the currently published community update; never expose removed drafts."""
@@ -100,11 +159,24 @@ async def community_news(request: Request, db: Session = Depends(get_db)):
               if user else guest if isinstance(guest, dict) else None)
     manage_url = "/owner#news-article-editor" if level == "OWNER" else (f"/{level.lower()}#site-announcement-editor" if level in ("ADMIN", "STAFF") else None)
 
+    import re
+    mention_ids = set()
+    for article in articles:
+        mention_ids.update(re.findall(r"<@!?(\d{15,22})>", article.title + "\n" + article.body))
+    mention_names = {}
+    if mention_ids:
+        try:
+            for member in db.scalars(select(User).where(User.discord_user_id.in_(list(mention_ids)[:500]))):
+                mention_names[str(member.discord_user_id)] = member.discord_display_name
+        except SQLAlchemyError:
+            db.rollback()
+
     # Imported when handling a request to avoid creating an import cycle while
     # the main application imports and mounts this router.
     from .main import context as site_context
     page = site_context(
         request, articles=articles, announcement=None, manage_url=manage_url,
+        mention_names=mention_names,
         viewer=viewer, profile_user=user, auth=level,
     )
     return templates.TemplateResponse(
