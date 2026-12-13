@@ -43,117 +43,11 @@
     </div>
   </section>
 
-  <section class="delta-home-promo" aria-label="Discover the Delta Roblox experience">
-    <div class="delta-home-promo-photo" role="img" aria-label="Aircraft at the airport"></div>
-    <div class="delta-home-promo-content">
-      <span>YOUR NEXT JOURNEY</span>
-      <h2>Discover more with Delta.</h2>
-      <p>Explore upcoming departures, memorable experiences, and what's new across our community.</p>
-      <a href="/flights">EXPLORE FLIGHTS <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="delta-home-promo-links"><a href="/skymiles"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg> &nbsp; SkyMiles Benefits <span aria-hidden="true">↗</span></a><a href="/news"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg> &nbsp; Latest Announcements <span aria-hidden="true">↗</span></a></div>
-  </section>
-
-  <section class="air-hero" aria-labelledby="air-hero-title">
-    <picture class="air-hero-photo">
-      <source srcset="/static/gallery/delta-aircraft-lineup.avif" type="image/avif">
-      <img src="/static/gallery/delta-centennial.webp" alt="Delta-inspired aircraft parked together on an airport apron" width="1536" height="906" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="air-hero-scrim"></div>
-    <div class="air-container air-hero-inner">
-      <span class="air-kicker light">WELCOME TO DELTA ROBLOX</span>
-      <h1 id="air-hero-title">A world of aviation.<br>One community.</h1>
-      <p>Discover the excitement of flying with a community built around virtual departures, dedicated crew and unforgettable moments.</p>
-      <div class="air-hero-buttons"><a href="/flights" class="air-action red">VIEW UPCOMING FLIGHTS <span aria-hidden="true">→</span></a><a href="{{ discord_href if main_discord_member else '/join' }}" class="air-action clear" {% if main_discord_member %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ 'GO TO DISCORD' if main_discord_member else 'JOIN OUR COMMUNITY' }}</a></div>
-    </div>
-    <div class="air-hero-rail"><div class="air-container"><span>DELTA ROBLOX</span><span>YOUR NEXT JOURNEY STARTS HERE</span><span>KEEP CLIMBING</span></div></div>
-  </section>
-
-  <section class="air-essentials" aria-label="Popular options">
-    <div class="air-container air-essentials-grid">
-      <a href="/flights" class="air-essential"><span class="air-essential-symbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></span><span><b>Book a Flight</b><small>Browse departures</small></span><span class="air-arrow" aria-hidden="true">→</span></a>
-      <a href="/trips" class="air-essential"><span class="air-essential-symbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 11v6m6-6v6"/></svg></span><span><b>My Trips</b><small>Manage bookings</small></span><span class="air-arrow" aria-hidden="true">→</span></a>
-      <a href="/forms" class="air-essential"><span class="air-essential-symbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg></span><span><b>Careers & Forms</b><small>Join the crew</small></span><span class="air-arrow" aria-hidden="true">→</span></a>
-      <a href="/skymiles" class="air-essential"><span class="air-essential-symbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span><span><b>SkyMiles</b><small>Member benefits</small></span><span class="air-arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="air-section air-experience" id="discover" aria-labelledby="air-discover-heading">
-    <div class="air-container">
-      <div class="air-section-heading">
-        <div><span class="air-kicker">THE DELTA ROBLOX EXPERIENCE</span><h2 id="air-discover-heading">There's more to the journey.</h2></div>
-        <p>From your first check-in to the final approach, explore a virtual aviation community made for people who love to fly.</p>
-      </div>
-      <div class="air-story-grid">
-        <article class="air-story">
-          <a class="air-story-image" href="/flights"><img src="/static/gallery/delta-centennial.webp" loading="lazy" decoding="async" alt="Delta aircraft seen near a sunlit airport" width="1200" height="760"></a>
-          <div class="air-story-copy"><span class="air-kicker">FLIGHT OPERATIONS</span><h3>See where we're flying.</h3><p>Find upcoming virtual flights, view departure details and reserve your place on board.</p><a href="/flights" class="air-inline-link">EXPLORE FLIGHTS <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="air-story">
-          <a class="air-story-image" href="/experience"><img src="/static/gallery/cabin-blue-original.png" loading="lazy" decoding="async" alt="Delta Roblox cabin with blue lighting and seatback screens" width="1200" height="760"></a>
-          <div class="air-story-copy"><span class="air-kicker">ONBOARD EXPERIENCE</span><h3>Take a look inside.</h3><p>Explore the cabin, inflight atmosphere and the details that make every journey memorable.</p><a href="/experience" class="air-inline-link">DISCOVER THE EXPERIENCE <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="air-story">
-          <a class="air-story-image" href="/forms"><img src="/static/gallery/delta-terminal.webp" loading="lazy" decoding="async" alt="Airport terminal and guest services environment" width="1200" height="760"></a>
-          <div class="air-story-copy"><span class="air-kicker">CAREERS & OPPORTUNITIES</span><h3>Make your mark.</h3><p>Discover flight operations, ground crew and other opportunities to help shape our community.</p><a href="/forms" class="air-inline-link">EXPLORE OPEN FORMS <span aria-hidden="true">→</span></a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="air-feature" aria-labelledby="air-miles-heading">
-    <div class="air-feature-photo"><img src="/static/gallery/delta-lounge.webp" loading="lazy" decoding="async" alt="Comfortable Delta-inspired lounge seating and terminal interior" width="1200" height="760"></div>
-    <div class="air-feature-copy"><span class="air-kicker">DELTA ROBLOX SKYMILES</span><h2 id="air-miles-heading">The journey is more rewarding together.</h2><p>Earn community SkyMiles, discover Medallion recognition and keep track of your virtual adventures in one place.</p><p class="air-fine-print">SkyMiles on this website are virtual community rewards and are not associated with the real Delta SkyMiles program.</p><a class="air-action dark" href="/skymiles">EXPLORE SKYMILES <span aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="air-amex-feature" id="amex-cards" aria-labelledby="air-amex-heading">
-    <div class="air-container air-amex-inner">
-      <div class="air-amex-copy">
-        <div class="air-amex-brand"><img src="/static/amex-mark.svg" width="42" height="42" alt="AMEX"><span>DELTA ROBLOX SKYMILES</span></div>
-        <h2 id="air-amex-heading">Make every journey more rewarding.</h2>
-        <p>Explore our SkyMiles card collection, compare the Platinum and Reserve benefits, and find the right card for your virtual travels.</p>
-        <div class="air-amex-actions"><a class="air-action red" href="/amex">EXPLORE AMEX CARDS <span aria-hidden="true">→</span></a><a class="air-amex-secondary" href="/amex#card-quiz">Take the card quiz <span aria-hidden="true">→</span></a></div>
-        <small>Independent Roblox roleplay program. Virtual cards only; no real financial products or issuer affiliation.</small>
-      </div>
-      <a href="/amex" class="air-amex-art" aria-label="Explore the SkyMiles card collection">
-        <img class="air-amex-platinum" src="/static/amex-platinum-fast-v1.webp" width="1258" height="800" loading="eager" decoding="async" alt="SkyMiles Platinum sample card">
-        <img class="air-amex-reserve" src="/static/amex-reserve-fast-v1.webp" width="1258" height="800" loading="eager" decoding="async" alt="SkyMiles Reserve sample card">
-      </a>
-    </div>
-  </section>
-
-  <section class="air-section air-reasons" aria-labelledby="air-reasons-heading">
-    <div class="air-container">
-      <div class="air-section-heading"><div><span class="air-kicker">FLY WITH OUR COMMUNITY</span><h2 id="air-reasons-heading">Everything you need, all in one place.</h2></div></div>
-      <div class="air-reasons-grid">
-        <div class="air-reason"><span class="air-reason-index">01</span><h3>Follow every departure</h3><p>Upcoming flights, scheduled events and the latest updates from our operations team.</p><a href="/flights">FLIGHT SCHEDULE <span aria-hidden="true">→</span></a></div>
-        <div class="air-reason"><span class="air-reason-index">02</span><h3>Plan your next trip</h3><p>Reserve your place and manage community flight bookings from your account.</p><a href="/trips">MY TRIPS <span aria-hidden="true">→</span></a></div>
-        <div class="air-reason"><span class="air-reason-index">03</span><h3>Find your place on the team</h3><p>Explore the forms and recruitment opportunities available to Discord members.</p><a href="/forms">CAREERS & FORMS <span aria-hidden="true">→</span></a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="air-partner air-partner-editorial" aria-labelledby="air-partner-heading">
-    <div class="air-container">
-      <div class="air-partner-topline">
-        <div><span class="air-kicker">AIRLINE PARTNERSHIPS</span><h2 id="air-partner-heading">More connections. More possibilities.</h2></div>
-        <a href="/partnerships" class="air-inline-link">EXPLORE OUR PARTNERSHIP <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="air-partner-showcase">
-        <a class="air-partner-photograph" href="/partnerships" aria-label="Discover our Virgin Atlantic partnership">
-          <img src="/static/partnerships/delta-virgin-tails.jpg" width="1042" height="695" loading="lazy" decoding="async" alt="Delta and Virgin Atlantic airplane tails side by side">
-        </a>
-        <div class="air-partner-details">
-          <span class="air-kicker">OUR FIRST CORE PARTNER</span>
-          <h3>Virgin Atlantic</h3>
-          <p>Discover how our partnership brings new destinations, shared experiences and added opportunities to members of both communities.</p>
-          <div class="air-partner-meta"><span>PARTNER SINCE</span><strong>September 2026</strong></div>
-          <a href="/partnerships" class="air-action dark">VIEW PARTNER DETAILS <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <p class="air-partner-note">A partnership between independent aviation communities, not an official partnership of the real-world airlines.</p>
-    </div>
-  </section>
+<section class="dr-offer" aria-labelledby="dr-offer-heading"><div class="dr-offer-art"><img src="/static/amex-platinum-fast-v1.webp" alt="Virtual Platinum card"><img src="/static/amex-reserve-fast-v1.webp" alt="Virtual Reserve card"></div><h2 id="dr-offer-heading">Find your SkyMiles card</h2><p>Compare our virtual card collection and choose the card that fits your community experience.</p><a class="dr-red-button" href="/amex">Explore cards</a><small>Virtual roleplay cards only. No real financial products.</small></section><div class="dr-promo-links"><a href="/amex"><img src="/static/amex-mark.svg" width="26" height="26" alt=""> AMEX Cards</a><a href="/amex#card-quiz">Find your card</a><a href="/news">Community announcements</a></div><section class="dr-editorial" aria-labelledby="dr-discover"><header><p class="dr-kicker">THE DELTA ROBLOX EXPERIENCE</p><h2 id="dr-discover">Discover your next experience</h2></header><div class="dr-card-grid"><article class="dr-photo-card"><img src="/static/gallery/delta-centennial.webp" alt="Aircraft on the apron" loading="lazy" decoding="async"><div><h3>Find your next virtual flight</h3><p>Browse scheduled departures and reserve your place on board.</p><a href="/flights">View flight schedule</a></div></article>
+<article class="dr-photo-card"><img src="/static/gallery/cabin-blue-original.png" alt="In-game blue cabin" loading="lazy" decoding="async"><div><h3>Explore the onboard experience</h3><p>Take a look at our cabin screenshots and the details of our Roblox aircraft.</p><a href="/experience">Discover our cabins</a></div></article>
+<article class="dr-photo-card"><img src="/static/gallery/delta-terminal.webp" alt="Airport terminal" loading="lazy" decoding="async"><div><h3>Find your place on the team</h3><p>Explore available recruitment forms and opportunities in our community.</p><a href="/forms">View open applications</a></div></article>
+<article class="dr-photo-card"><img src="/static/gallery/delta-lounge.webp" alt="Lounge seating" loading="lazy" decoding="async"><div><h3>Your SkyMiles membership</h3><p>Track virtual rewards, account activity and Medallion recognition.</p><a href="/skymiles">Explore SkyMiles</a></div></article>
+<article class="dr-photo-card"><img src="/static/partnerships/delta-virgin-tails.jpg" alt="Delta and Virgin Atlantic aircraft tails" loading="lazy" decoding="async"><div><h3>Meet our core partner</h3><p>Discover our Virgin Atlantic community partnership, announced September 29, 2026.</p><a href="/partnerships">Explore partnerships</a></div></article></div></section>
   <section class="air-section air-news" aria-labelledby="air-news-heading">
     <div class="air-container">
       <div class="air-section-heading air-news-head">
@@ -166,15 +60,11 @@
         <div class="air-news-feature-main">
           <span class="air-kicker">LATEST NEWS · FROM OUR TEAM</span>
           <h3>{{ article.title }}</h3>
-          <p>{{ article.body.split()[:58]|join(' ') }}{% if article.body.split()|length > 58 %}…{% endif %}</p>
+          <p>Read the latest article from our community newsroom.</p>
           <div class="air-news-author">Community Newsroom · {{ article.updated_at.strftime('%B %d, %Y') }}</div>
           <a class="air-inline-link" href="/news#news-article-{{ article.id }}">READ THE FULL ANNOUNCEMENT <span aria-hidden="true">→</span></a>
         </div>
-        <div class="air-news-feature-side">
-          <strong>From the Delta Roblox Team</strong>
-          <p>News, upcoming events and important stories—published directly by our community.</p>
-          <a href="/news" class="air-inline-link">VIEW NEWS CENTER →</a>
-        </div>
+        
       </article>
       {% elif site_announcement %}
       <article class="air-news-feature">
@@ -187,12 +77,12 @@
           <a class="air-inline-link" href="{{ site_announcement.link_path }}">{{ site_announcement.link_label }} <span aria-hidden="true">→</span></a>
           {% endif %}
         </div>
-        <div class="air-news-feature-side"><strong>News from Delta Roblox</strong><p>Official announcements about our flights, events, opportunities, and community.</p><a href="/news" class="air-inline-link">VISIT THE NEWSROOM →</a></div>
+        
       </article>
       {% else %}
       <div class="air-news-feature is-empty">
         <div class="air-news-feature-main"><span class="air-kicker">COMMUNITY NEWS</span><h3>Watch this space.</h3><p>Our team will post flight announcements, important notices, and upcoming events here.</p><a class="air-inline-link" href="/news">GO TO NEWSROOM <span aria-hidden="true">→</span></a></div>
-        <div class="air-news-feature-side"><strong>Stay connected.</strong><p>Check back for updates directly from Delta Roblox leadership.</p></div>
+        
       </div>
       {% endif %}
       {% if auth in ("OWNER","ADMIN","STAFF") %}<p class="air-news-editor-link"><a href="{{ '/owner#news-article-editor' if auth == 'OWNER' else ('/admin' if auth == 'ADMIN' else '/staff') ~ '#site-announcement-editor' }}">Manage community news →</a></p>{% endif %}
