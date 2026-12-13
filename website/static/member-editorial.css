@@ -1,0 +1,70 @@
+/* Shared Delta editorial appearance for member pages and feedback. */
+body.delta-member-site{background:#f4f6f8;color:#0b2038}
+body.delta-member-site>main{width:min(1180px,100%);max-width:1180px;margin:0 auto;padding:32px 24px 56px;box-sizing:border-box}
+body.delta-member-site .welcome{background:none;border:0;box-shadow:none;padding:0;margin:0 0 24px}
+body.delta-member-site .welcome h1{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.025em;color:#0b2038}
+body.delta-member-site .welcome p{color:#4c586a}
+body.delta-member-site .card,body.delta-member-site .hero-card,body.delta-member-site .tier-card{border-radius:8px;box-shadow:0 3px 12px #0b20380a;border:1px solid #dbe1e8;background:#fff;color:#0b2038}
+body.delta-member-site .hero-card{background:#091b30;color:#fff}
+body.delta-member-site .button.primary{background:#c8102e;border-color:#c8102e;color:#fff;border-radius:5px}
+body.delta-member-site .delta-home-footer{background:#08192c;color:#c4cfdb;padding:40px 24px}
+.delta-member-site .delta-footer-inner{max-width:1120px;margin:auto}
+.delta-member-site .delta-footer-accordion details{border-bottom:1px solid #ffffff26;padding:22px 0}
+.delta-member-site .delta-footer-accordion summary{cursor:pointer;font-weight:650}
+.delta-member-site .delta-footer-accordion details>div{display:grid;gap:12px;padding:16px 0}
+.delta-member-site .delta-footer-search-control{display:flex;margin:12px 0 24px}
+.delta-member-site .delta-footer-search-control input{flex:1;min-width:0;border:1px solid #bbc4ce;border-radius:6px;padding:12px;color:#08243e;background:white}
+.delta-member-site .delta-footer-search-control button{background:#fff;color:#08243e;border:0;border-radius:6px}
+.delta-member-site .delta-home-footer a{color:#fff}
+.delta-member-site .delta-footer-bottom,.delta-member-site .delta-footer-preferences,.delta-member-site .delta-footer-language{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.delta-member-site .delta-footer-disclaimer{font-size:.85rem;line-height:1.6;margin-top:24px}
+.sm-overview{display:grid;gap:24px}
+.sm-intro{padding:0 0 12px}.sm-intro h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 12px;line-height:1.15}.sm-intro p{color:#4c586a;line-height:1.6;margin:0}
+.sm-account-summary{background:#091b30;color:#fff;padding:28px;border-radius:8px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.sm-account-summary small{color:#c7d5e5;display:block;font-size:13px;line-height:1.5}.sm-account-summary strong{display:block;font-size:clamp(2rem,6vw,3.3rem);line-height:1.2;margin:8px 0 12px}.sm-account-summary a{color:#fff;text-decoration:underline}.sm-status-block{border-left:1px solid #526176;padding-left:24px}.sm-status-block h2{font-size:1.4rem;margin:8px 0 12px;color:#fff}
+.sm-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dbe1e8;background:white;border-radius:8px;overflow:hidden}.sm-shortcuts a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 16px;color:#0b2038;font-weight:650;border-right:1px solid #dbe1e8;text-decoration:none}.sm-shortcuts a:last-child{border:0}.sm-shortcuts a:hover{background:#f0f4f7}
+.sm-content-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sm-content-grid>.card{margin:0;padding:24px}.sm-content-grid h2{margin:0 0 18px;font-size:1.45rem}.sm-content-grid .identity{margin:12px 0}.sm-content-grid a,.sm-overview .section-head a{color:#0067ad}.sm-activity-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #dbe1e8}.sm-activity-entry small{display:block;color:#546477;margin-top:4px}.sm-activity-entry strong{white-space:nowrap}.sm-flight-card{overflow:hidden;padding:0!important}.sm-flight-card>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.sm-flight-card>div{padding:24px}.sm-flight-card p{line-height:1.6}
+body .delta-account-panel.account-dropdown{background:#fff!important;color:#0b2038!important;border:1px solid #d7dfe8!important;border-radius:8px!important;box-shadow:0 8px 36px #06152633!important}
+body .delta-account-panel .delta-account-cover{background:#08192c!important;height:60px;align-items:center;padding:14px 20px!important}
+body .delta-account-panel .delta-account-close{background:#08192c;border:0;border-radius:4px;color:#fff}
+body .delta-account-panel .delta-account-identity{margin-top:0!important;padding:20px!important;align-items:center}
+body .delta-account-panel .delta-account-identity div{padding:0}
+body .delta-account-panel .delta-account-identity h3,body .delta-account-panel .delta-role-heading strong{color:#0b2038!important}
+body .delta-account-panel .delta-account-identity p,body .delta-account-panel .delta-role-empty{color:#526176!important}
+body .delta-account-panel .delta-account-identity small,body .delta-account-panel .delta-account-subheading{color:#b70d29!important}
+body .delta-account-panel .delta-access-badge,body .delta-account-panel .delta-member-tier,body .delta-account-panel .delta-role-chip{background:#f1f4f7!important;border:1px solid #dbe1e8!important;color:#183047!important;border-radius:5px}
+body .delta-account-panel .delta-account-balance{background:#f2f5f8!important;border-radius:5px!important;border:1px solid #dbe1e8!important}
+body .delta-account-panel .delta-account-balance strong,body .delta-account-panel .delta-account-balance small{color:#0b2038!important}
+body .delta-account-panel.account-dropdown .delta-account-balance a{color:#0067ad!important}
+body .delta-account-panel .delta-role-heading{border-top:1px solid #dbe1e8}
+body .delta-account-panel .delta-role-heading small{color:#526176!important}
+body .delta-account-panel.account-dropdown .delta-account-links a{color:#0b2038!important;border-radius:0!important;border-bottom:1px solid #e1e6eb!important;padding:15px 12px!important;font-size:14px!important;transform:none!important}
+body .delta-account-panel.account-dropdown .delta-account-links a:hover{background:#eef3f8!important}
+body .delta-account-panel .delta-account-logout{background:#fff;border-top:1px solid #dbe1e8!important}
+body .delta-account-panel.account-dropdown .delta-account-logout button{background:#c8102e!important;color:#fff!important;border:0!important;border-radius:5px!important}
+body .dr-feedback-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;rotate:180deg;background:#063763;color:white;border:0;border-radius:0 4px 4px 0;padding:14px 9px;font-size:14px;cursor:pointer}
+body .dr-shared-feedback{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:min(540px,calc(100vw - 30px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:0;box-sizing:border-box;background:#172235!important;color:#edf2f9!important;box-shadow:0 24px 80px #0008;color-scheme:dark}
+body .dr-shared-feedback::backdrop{background:#061326b8}
+body .dr-shared-feedback form{position:relative;display:block;padding:30px 26px;background:#172235!important;color:#edf2f9!important}
+body .dr-shared-feedback .eyebrow{color:#ed5266!important;font-weight:750;font-size:12px;letter-spacing:.14em}
+body .dr-shared-feedback h2{font-size:clamp(1.65rem,5vw,2.15rem);margin:16px 0 12px;color:#edf2f9!important}
+body .dr-shared-feedback .dr-feedback-privacy{font-size:13px;color:#c6d0df;margin:0 0 22px}
+body .dr-shared-feedback .feedback-close{position:absolute;right:12px;top:12px;background:#101827!important;color:#fff;border:1px solid #526176;border-radius:4px;width:36px;height:36px;cursor:pointer;font-size:23px}
+body .dr-shared-feedback fieldset{border:0;padding:0;margin:22px 0}
+body .dr-shared-feedback legend,body .dr-shared-feedback .feedback-message{font-size:15px;font-weight:650;color:#edf2f9!important;line-height:1.45}
+body .dr-shared-feedback .star-rating{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+body .dr-shared-feedback .star-rating input{position:absolute;opacity:0}
+body .dr-shared-feedback .star-rating label{font-size:clamp(30px,8vw,40px);color:#c8ced7;cursor:pointer;line-height:1.3}
+body .dr-shared-feedback .star-rating input:checked~label,body .dr-shared-feedback .star-rating label:hover,body .dr-shared-feedback .star-rating label:hover~label{color:#e2a619}
+body .dr-shared-feedback .star-rating input:focus-visible+label{outline:2px solid white}
+body .dr-shared-feedback textarea{display:block;width:100%;box-sizing:border-box;margin:12px 0 20px;padding:12px;background:#101827!important;color:#edf2f9!important;border:1px solid #526176;border-radius:0;resize:vertical}
+body .dr-shared-feedback button[type=submit]{display:block;width:100%;background:#c8102e!important;color:#fff!important;border:0;border-radius:30px;padding:15px;text-transform:uppercase;font-weight:750;letter-spacing:.06em}
+body .dr-shared-feedback #dr-feedback-result:empty{display:none}
+body .dr-shared-feedback #dr-feedback-result{margin:14px 0 0;color:#fff}
+body.theme-dark.delta-member-site{background:#0c182a;color:#edf2f9}
+body.theme-dark.delta-member-site .welcome h1,body.theme-dark.delta-member-site .sm-intro h1{color:#edf2f9}
+body.theme-dark.delta-member-site .welcome p,body.theme-dark.delta-member-site .sm-intro p{color:#becbda}
+body.theme-dark.delta-member-site .card,body.theme-dark.delta-member-site .tier-card,body.theme-dark.delta-member-site .sm-shortcuts{background:#14263c;color:#edf2f9;border-color:#364b63}
+body.theme-dark.delta-member-site .sm-shortcuts a{color:#edf2f9;border-color:#364b63}
+body.theme-dark.delta-member-site .sm-content-grid a{color:#8bc8ff}
+@media(max-width:760px){body.delta-member-site>main{padding:24px 16px 40px}.sm-account-summary{grid-template-columns:1fr;padding:22px;gap:18px}.sm-status-block{border-left:0;border-top:1px solid #526176;padding:18px 0 0}.sm-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-shortcuts a{border-bottom:1px solid #dbe1e8}.sm-content-grid{grid-template-columns:1fr}.sm-content-grid>.card{padding:18px}.sm-flight-card>div{padding:18px}body .dr-feedback-tab{padding:10px 6px;font-size:12px}}
