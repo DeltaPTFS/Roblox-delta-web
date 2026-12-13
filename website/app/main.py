@@ -496,6 +496,8 @@ def safe_login_target(target: str | None, default: str = "/dashboard") -> str:
 def login(request: Request, next: str = "/dashboard", mode: str = "login",
           intent: str = "", db: Session=Depends(get_db)):
     target = safe_login_target(next)
+    if target.startswith("/forms"):
+        target = "/dashboard"
     user = linked_user_from_session(request, db)
     if user and user.account_status == Status.ACTIVE:
         # Preserve the session while replaying the welcome screen and audio.
@@ -503,16 +505,11 @@ def login(request: Request, next: str = "/dashboard", mode: str = "login",
             request, display_name=user.discord_display_name or user.roblox_display_name or "Member",
             destination=target, kind="already", join_status="already_member",
         )
-    guest = request.session.get("forms_identity")
-    if isinstance(guest, dict) and target.startswith("/forms"):
-        return RedirectResponse(target, 303)
-    forms_target = target if target.startswith("/forms") else "/forms"
     return templates.TemplateResponse("login.html", context(
         request, login_next=target,
         login_mode="signup" if mode == "signup" else "login",
-        login_intent="community" if intent == "community" else "forms" if intent == "forms" or target.startswith("/forms") else "skymiles",
+        login_intent="community" if intent == "community" else "skymiles",
         discord_login_href="/auth/discord/community?next=" + quote(target, safe="") if intent == "community" else "/auth/discord/login?next=" + quote(target, safe=""),
-        discord_forms_href="/auth/discord/forms?next=" + quote(forms_target, safe=""),
         signup_href=("/join" if target == "/welcome" else "/auth/discord/community?next=" + quote(target, safe="")) if intent == "community" else "/auth/roblox?next=" + quote(target, safe=""),
         discord_connected=bool(request.session.get("forms_identity") or request.query_params.get("discord_connected")),
         community_join_unconfirmed=bool(intent == "community" and request.query_params.get("join") == "unconfirmed"),
