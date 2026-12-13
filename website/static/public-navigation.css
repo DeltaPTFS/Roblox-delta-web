@@ -246,3 +246,6 @@ body.delta-public-site .unified-delta-header .standard-nav-row .community-primar
   body.delta-public-site .delta-home-flight-search{width:36px}
 }
 
+
+/* Public mobile hamburger is on the left, not the right. */
+@media(max-width:700px){body.delta-public-site .unified-delta-header .premium-header-actions .unified-menu-dropdown>.sky-nav-panel{position:fixed!important;left:12px!important;right:12px!important;top:var(--dr-menu-top,76px)!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - var(--dr-menu-top,76px) - 16px)!important;transform:none!important;margin:0!important;overflow-y:auto!important;box-sizing:border-box!important;animation:none!important}}
