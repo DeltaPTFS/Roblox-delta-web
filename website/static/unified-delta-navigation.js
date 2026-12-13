@@ -29,5 +29,6 @@
   nav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => { nav.open = false; });
   });
+  nav.querySelector('[data-dr-menu-close]')?.addEventListener('click', () => { nav.open = false; trigger?.focus(); });
   updateExpanded();
 })();
