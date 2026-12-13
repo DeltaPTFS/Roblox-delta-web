@@ -175,6 +175,15 @@ class Feedback(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
 
 
+class AnonymousFeedback(Base):
+    __tablename__ = "anonymous_feedback"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    website_rating: Mapped[int] = mapped_column(Integer)
+    community_rating: Mapped[int] = mapped_column(Integer)
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
+
+
 class ModerationAction(Base):
     __tablename__ = "moderation_actions"
     id: Mapped[int] = mapped_column(primary_key=True)
