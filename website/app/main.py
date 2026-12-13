@@ -979,6 +979,17 @@ def update_theme(request:Request,theme:str=Form(...),csrf:str=Form(...),db:Sessi
     return RedirectResponse("/settings?theme_saved=1",303)
 
 
+def ensure_anonymous_feedback_table(db: Session):
+    # Serialize the additive first-use migration on PostgreSQL.
+    from sqlalchemy import inspect, text
+    connection = db.connection()
+    if inspect(connection).has_table("anonymous_feedback"):
+        return
+    if connection.dialect.name == "postgresql":
+        connection.execute(text("SELECT pg_advisory_xact_lock(784260193)"))
+    AnonymousFeedback.__table__.create(bind=connection, checkfirst=True)
+
+
 @app.post("/feedback")
 @limiter.limit("3/day")
 def submit_feedback(request:Request,website_rating:int=Form(...),community_rating:int=Form(...),message:str=Form(""),csrf:str=Form(...),db:Session=Depends(get_db)):
@@ -987,6 +998,7 @@ def submit_feedback(request:Request,website_rating:int=Form(...),community_ratin
     clean=message.strip()
     if len(clean)>1500: raise HTTPException(422,"Feedback must not exceed 1,500 characters")
     # No account ID, session ID or IP address is stored with the response.
+    ensure_anonymous_feedback_table(db)
     db.add(AnonymousFeedback(website_rating=website_rating,community_rating=community_rating,message=clean))
     db.commit()
     if "application/json" in request.headers.get("accept",""):
@@ -1303,6 +1315,7 @@ async def render_staff_panel(request:Request,q:str,db:Session,required:str,direc
     feedback=[]
     if required=="OWNER":
         feedback=[(row,None) for row in db.scalars(select(Feedback).order_by(Feedback.created_at.desc()).limit(50)).all()]
+        ensure_anonymous_feedback_table(db)
         feedback.extend((row,None) for row in db.scalars(select(AnonymousFeedback).order_by(AnonymousFeedback.created_at.desc()).limit(50)).all())
         feedback=sorted(feedback,key=lambda pair:pair[0].created_at,reverse=True)[:50]
     last_award=func.max(Transaction.created_at).label("last_award")
