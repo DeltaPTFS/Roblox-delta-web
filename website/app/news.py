@@ -21,6 +21,26 @@ router = APIRouter()
 templates = Jinja2Templates(directory=Path(__file__).resolve().parents[1] / "templates")
 
 
+def discord_news_parts(value: str):
+    """Render Discord custom emoji as images; all other content stays escaped."""
+    import re
+    pattern = re.compile(r"<(a?):([A-Za-z0-9_]{2,32}):(\d{17,20})>")
+    parts = []
+    pos = 0
+    for match in pattern.finditer(value or ""):
+        if match.start() > pos:
+            parts.append({"text": value[pos:match.start()]})
+        animated, name, emoji_id = match.groups()
+        parts.append({"name": name, "url": f"https://cdn.discordapp.com/emojis/{emoji_id}.{'gif' if animated else 'png'}?size=48"})
+        pos = match.end()
+    if pos < len(value or ""):
+        parts.append({"text": value[pos:]})
+    return parts
+
+
+templates.env.globals["discord_news_parts"] = discord_news_parts
+
+
 def published_news(db: Session):
     """Read the currently published community update; never expose removed drafts."""
     try:
@@ -167,7 +187,7 @@ async def publish_bot_news(request: Request, db: Session = Depends(get_db)):
     db.add(AuditLog(staff_user_id=actor.id, target_user_id=None, action="COMMUNITY_NEWS_CREATED",
                     old_value=None, new_value={"id": article.id, "title": title, "published": published, "words": len(body.split())},
                     reason="Ownership saved article using /web-news",
-                    security_metadata={"source": "deltaptfs-bot"}))
+                    security_metadata={"source": "discord-bot"}))
     db.commit()
     return {"id": article.id, "published": published}
 
