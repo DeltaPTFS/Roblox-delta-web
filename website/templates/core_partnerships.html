@@ -1,143 +1,20 @@
 {% extends "community_base.html" %}
-{% block title %}Airline Partners | Virgin Atlantic · Delta Roblox{% endblock %}
-{% block extra_head %}
-<link rel="stylesheet" href="/static/partnership-editorial.css?v={{ asset_version }}">
-{% endblock %}
+{% block title %}{% if request.query_params.get('partner') == 'air-creamer' %}Air Creamer — Coming Soon{% else %}Virgin Atlantic | Core Partnerships{% endif %} · Delta Roblox{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/partnership-editorial.css?v={{ asset_version }}">{% endblock %}
 {% block content %}
-<div class="partner-page">
-  <nav class="partner-breadcrumb partner-wrap" aria-label="Breadcrumb">
-    <a href="/home">Home</a><span aria-hidden="true">/</span>
-    <span>Airline Partnerships</span>
-  </nav>
-
-  <section class="partner-intro partner-wrap" aria-labelledby="partner-page-title">
-    <span class="partner-eyebrow">PARTNER AIRLINES</span>
-    <h1 id="partner-page-title">Airline Partnerships</h1>
-    <p>Discover how working together creates more opportunities to explore, connect and enjoy the journey. Meet the first core partner of the Delta Roblox community.</p>
-    <a class="partner-text-link" href="#requirements">Become a partner — view requirements <span aria-hidden="true">→</span></a>
-  </section>
-
-  <section class="partner-hero" aria-labelledby="partner-hero-title">
-    <div class="partner-hero-photo">
-      <img src="/static/partnerships/delta-virgin-tails.jpg" width="1042" height="695" alt="Delta and Virgin Atlantic aircraft tails at an airport" fetchpriority="high" decoding="async">
-    </div>
-    <div class="partner-hero-shade" aria-hidden="true"></div>
-    <div class="partner-hero-body partner-wrap">
-      <div class="partner-hero-text">
-        <span class="partner-eyebrow partner-eyebrow-light">OUR FIRST CORE PARTNER</span>
-        <h2 id="partner-hero-title">Virgin Atlantic</h2>
-        <p>Bringing our communities closer through new destinations, shared experiences and benefits designed around the journey.</p>
-        <a class="partner-btn partner-btn-red" href="#benefits">Explore partnership benefits <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <div class="partner-stamp">
-    <div class="partner-wrap partner-stamp-inner">
-      <span><strong>Virgin Atlantic</strong><small>Core Partner</small></span>
-      <span class="partner-stamp-divider" aria-hidden="true"></span>
-      <span><strong>September 29, 2026</strong><small>Partnership announced</small></span>
-      <span class="partner-stamp-note">DELTA ROBLOX × VIRGIN ATLANTIC ROBLOX</span>
-    </div>
-  </div>
-
-  <section class="partner-overview partner-wrap" id="partnership-details" aria-labelledby="partner-overview-title">
-    <div class="partner-overview-heading">
-      <span class="partner-eyebrow">VIRGIN ATLANTIC</span>
-      <h2 id="partner-overview-title">More ways to explore, together.</h2>
-      <p>Our partnership brings two aviation communities together to create a more connected experience from check-in to arrival.</p>
-      <p>We're working toward more destinations, meaningful recognition and new opportunities for members to fly with both communities.</p>
-      <a class="partner-text-link" href="https://discord.gg/RbuYrETXAJ" target="_blank" rel="noopener noreferrer">Visit Virgin Atlantic's community <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="partner-overview-image">
-      <img src="/static/gallery/delta-aircraft-lineup.avif" alt="A lineup of Delta aircraft on the airport apron" width="900" height="531" loading="lazy" decoding="async">
-      <div class="partner-overview-caption">BETTER CONNECTIONS. MORE POSSIBILITIES.</div>
-    </div>
-  </section>
-
-  <section class="partner-benefits" id="benefits" aria-labelledby="partner-benefits-title">
-    <div class="partner-wrap">
-      <div class="partner-section-heading">
-        <span class="partner-eyebrow">PARTNERSHIP BENEFITS</span>
-        <h2 id="partner-benefits-title">Travel with more to look forward to.</h2>
-        <p>Eligible members may enjoy these Sky Priority-style experiences during participating community flights.</p>
-      </div>
-      <div class="partner-benefit-grid">
-        <article class="partner-benefit">
-          <span class="partner-benefit-number">01</span>
-          <h3>Priority Check-In</h3>
-          <p>Enjoy an easier start to your journey with dedicated check-in where available.</p>
-        </article>
-        <article class="partner-benefit">
-          <span class="partner-benefit-number">02</span>
-          <h3>Security Screening</h3>
-          <p>Access an expedited security experience during participating flight operations.</p>
-        </article>
-        <article class="partner-benefit">
-          <span class="partner-benefit-number">03</span>
-          <h3>Priority Boarding</h3>
-          <p>Eligible cabins and membership tiers can board ahead of the general boarding group.</p>
-        </article>
-        <article class="partner-benefit">
-          <span class="partner-benefit-number">04</span>
-          <h3>Lounge Access</h3>
-          <p>Discover selected partner lounge spaces when offered during a community event.</p>
-        </article>
-      </div>
-      <div class="partner-eligibility">
-        <div><strong>Eligible cabins &amp; membership tiers</strong><p>Benefits depend on your membership and the specific flight or event. They are not automatically available on every departure.</p></div>
-        <div class="partner-tier-list" aria-label="Eligible cabins and tiers"><span>First Class</span><span>Delta Comfort</span><span>Delta One</span><span>Gold</span><span>Platinum</span><span>Diamond</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="partner-rewards" aria-labelledby="partner-rewards-title">
-    <div class="partner-rewards-visual">
-      <img src="/static/gallery/delta-lounge.webp" width="1200" height="740" loading="lazy" decoding="async" alt="Delta-inspired lounge with seating and hospitality spaces">
-    </div>
-    <div class="partner-rewards-copy">
-      <div class="partner-rewards-content">
-        <span class="partner-eyebrow">RECOGNITION & REWARDS</span>
-        <h2 id="partner-rewards-title">Make more of every journey.</h2>
-        <p>Qualifying Virgin Atlantic community flights can earn SkyMiles within the Delta Roblox rewards program. Eligible Upper Class guests may also receive access to selected Sky Priority Suite and SkyClub experiences.</p>
-        <div class="partner-feature-lines">
-          <div><span aria-hidden="true">✓</span> Community SkyMiles on qualifying flights</div>
-          <div><span aria-hidden="true">✓</span> Recognition for eligible tiers and cabins</div>
-          <div><span aria-hidden="true">✓</span> Selected premium lounge experiences</div>
-        </div>
-        <a href="/skymiles" class="partner-text-link">Explore our SkyMiles program <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="partner-future partner-wrap partner-next" aria-labelledby="partner-future-title">
-    <div class="partner-future-heading">
-      <span class="partner-eyebrow">LOOKING AHEAD</span>
-      <h2 id="partner-future-title">There's more to discover together.</h2>
-      <p>Follow the latest opportunities and shared experiences from our aviation communities.</p>
-    </div>
-    <div class="partner-future-grid partner-next-grid">
-      <a class="partner-next-card" href="/flights">
-        <span class="partner-next-top"><span class="partner-next-number">01</span><span class="partner-next-symbol" aria-hidden="true">✈</span></span>
-        <h3>Discover</h3>
-        <p>See upcoming flights and new destinations.</p>
-        <span class="partner-next-link">Browse flights <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="partner-next-card" href="/news">
-        <span class="partner-next-top"><span class="partner-next-number">02</span><span class="partner-next-symbol" aria-hidden="true">▤</span></span>
-        <h3>Stay connected</h3>
-        <p>Get the latest community announcements.</p>
-        <span class="partner-next-link">Read our news <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="partner-next-card" href="#benefits">
-        <span class="partner-next-top"><span class="partner-next-number">03</span><span class="partner-next-symbol" aria-hidden="true">★</span></span>
-        <h3>Enjoy more</h3>
-        <p>Explore the benefits available on select flights.</p>
-        <span class="partner-next-link">View benefits <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
-
+{% if request.query_params.get('partner') == 'air-creamer' %}
+<section class="dr-editorial dr-coming-soon"><p class="dr-kicker">CORE PARTNERSHIPS</p><h1>Air Creamer</h1><h2>Coming soon!</h2><p>Our next core partnership is in preparation. Details will be announced by our community when available.</p><a class="dr-red-button" href="/partnerships">Back to Virgin Atlantic</a><p><a href="/news">View community announcements</a></p></section>
+{% else %}
+<div class="dr-partner">
+<nav class="dr-breadcrumb" aria-label="Breadcrumb"><a href="/home">Home</a> / <a href="/partnerships">Core Partnerships</a></nav>
+<img class="dr-partner-banner" src="/static/partnerships/delta-virgin-tails.jpg" alt="Delta and Virgin Atlantic aircraft tails" width="1042" height="695" fetchpriority="high">
+<div class="dr-editorial"><header><p class="dr-kicker">OUR FIRST CORE PARTNER · SEPTEMBER 29, 2026</p><h1>Virgin Atlantic</h1><p>Our Roblox aviation communities are working together to create shared flight experiences and recognition for eligible members.</p><a href="https://discord.gg/RbuYrETXAJ" target="_blank" rel="noopener noreferrer">Visit the Virgin Atlantic community</a></header>
+<nav class="dr-section-index" aria-label="On this page"><a href="#benefits">Partnership benefits</a><a href="#rewards">SkyMiles recognition</a><a href="#onboard">Flight experience</a><a href="#faq">Frequently asked questions</a><a href="#requirements">Partnership requirements</a></nav>
+<section id="benefits"><h2>Partnership benefits</h2><div class="dr-card-grid"><article class="dr-photo-card"><img src="/static/gallery/delta-terminal.webp" alt="Community airport terminal" loading="lazy" decoding="async"><div><h3>Priority airport services</h3><p>Participating operations may offer priority check-in, expedited security screening and priority boarding for eligible members.</p></div></article><article class="dr-photo-card"><img src="/static/gallery/delta-lounge.webp" alt="Community lounge" loading="lazy" decoding="async"><div><h3>Premium lounge experiences</h3><p>Selected partner events may offer lounge access. Eligibility includes qualifying First Class, Delta Comfort and Delta One cabins, and Gold, Platinum and Diamond tiers, subject to event availability.</p></div></article></div></section>
+<section id="rewards"><h2>SkyMiles recognition</h2><p>Qualifying Virgin Atlantic community flights can earn virtual SkyMiles. Eligible Upper Class guests may receive selected Sky Priority Suite and SkyClub experiences.</p><a href="/skymiles">Explore our SkyMiles program</a></section>
+<section id="onboard"><h2>Flight experience</h2><article class="dr-photo-card"><img src="/static/gallery/cabin-blue-original.png" alt="Delta Roblox cabin screenshot" loading="lazy" decoding="async"><div><h3>Explore our virtual cabins</h3><p>View our in-game cabin gallery and check the upcoming schedule for available community departures.</p><a href="/experience">Cabin gallery</a> · <a href="/flights">Flight schedule</a></div></article></section>
+<section id="faq"><h2>Frequently asked questions</h2><button type="button" class="dr-expand" id="dr-expand-faq" aria-expanded="false">Expand all</button><div class="dr-faq"><details><summary>How do I join Virgin Atlantic's community?</summary><p>Use the <a href="https://discord.gg/RbuYrETXAJ" target="_blank" rel="noopener noreferrer">partner Discord invitation</a>.</p></details><details><summary>Are SkyMiles earned on every partner flight?</summary><p>No. Only qualifying community flights earn virtual SkyMiles.</p></details><details><summary>Are priority benefits always available?</summary><p>No. Eligibility and availability depend on the participating flight, cabin, tier or event.</p></details><details><summary>How can my community become a partner?</summary><p>Review our <a href="#requirements">partnership requirements</a> and contact External Affairs through the Helpdesk.</p></details></div></section>
+<section><h2>Related links</h2><div class="dr-card-grid"><article class="dr-photo-card"><img src="/static/gallery/delta-centennial.webp" alt="Delta aircraft" loading="lazy" decoding="async"><div><h3>Community flight schedule</h3><p>Find upcoming virtual departures.</p><a href="/flights">View flights</a></div></article><article class="dr-photo-card"><img src="/static/gallery/delta-aircraft-lineup.avif" alt="Aircraft lineup" loading="lazy" decoding="async"><div><h3>Community announcements</h3><p>Follow updates from our leadership team.</p><a href="/news">Read news</a></div></article></div></section></div>
   <section class="partner-benefits" id="requirements" aria-labelledby="partner-requirements-title">
     <div class="partner-wrap">
       <div class="partner-section-heading">
@@ -169,16 +46,9 @@
     </div>
   </section>
 
-  <section class="partner-end" aria-labelledby="partner-end-title">
-    <div class="partner-wrap partner-end-inner">
-      <div><span class="partner-eyebrow partner-eyebrow-light">KEEP CLIMBING</span><h2 id="partner-end-title">Your next adventure starts here.</h2><p>Get to know our first core partner and find out what's coming next.</p></div>
-      <div class="partner-end-actions">
-        <a class="partner-btn partner-btn-red" href="https://discord.gg/RbuYrETXAJ" target="_blank" rel="noopener noreferrer">Explore Virgin Atlantic <span aria-hidden="true">↗</span></a>
-        <a class="partner-btn partner-btn-outline" href="/flights">View upcoming flights <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
 
-  <div class="partner-disclaimer partner-wrap">Independent partnerships between Roblox aviation communities. Not a real-world airline partnership or an official Delta Air Lines or Virgin Atlantic offering. All priority services and SkyMiles described here are community features.</div>
-</div>
+<p class="dr-editorial dr-disclaimer">Independent Roblox aviation communities. No real-world airline services, affiliation or rewards are offered.</p>
+<a class="dr-next-partner" href="/partnerships?partner=air-creamer"><span>Next core partnership</span><strong>Air Creamer <span aria-hidden="true">→</span></strong><small>Coming soon</small></a></div>
+<script>document.getElementById('dr-expand-faq').addEventListener('click',function(){const items=[...document.querySelectorAll('.dr-faq details')];const open=items.some(x=>!x.open);items.forEach(x=>x.open=open);this.textContent=open?'Collapse all':'Expand all';this.setAttribute('aria-expanded',String(open));});</script>
+{% endif %}
 {% endblock %}
