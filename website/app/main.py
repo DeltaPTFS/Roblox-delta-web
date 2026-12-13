@@ -28,7 +28,7 @@ from .gallery import router as gallery_router
 from .config import get_settings
 from .database import Base, SessionLocal, engine, get_db
 from .discord_gateway import start_discord_gateway
-from .models import AuditLog, Booking, Feedback, Flight, FlightStatus, ModerationAction, NotificationLog, Redemption, Reward, SheetSyncEvent, SiteAnnouncement, CommunityNewsArticle, Status, Tier, TierConfig, Transaction, User, WebSession
+from .models import AnonymousFeedback, AuditLog, Booking, Feedback, Flight, FlightStatus, ModerationAction, NotificationLog, Redemption, Reward, SheetSyncEvent, SiteAnnouncement, CommunityNewsArticle, Status, Tier, TierConfig, Transaction, User, WebSession
 from .oauth import discord_announce_booking, discord_announce_update, discord_authorize, discord_custom_emoji_assets, discord_custom_emojis, discord_dm, discord_guild_member, discord_guild_roles, discord_identity, discord_member_roles, discord_remove_skymiles_roles, discord_scheduled_events, discord_server_name, discord_set_medallion_roles, discord_sync_skymiles_roles, expected_skymiles_role_ids, roblox_authorize, roblox_identity
 from .security import check_csrf, consume_oauth, csrf_token, current_user, linked_user_from_session, oauth_values, permission
 from .session import DatabaseSessionMiddleware
@@ -981,14 +981,17 @@ def update_theme(request:Request,theme:str=Form(...),csrf:str=Form(...),db:Sessi
 
 @app.post("/feedback")
 @limiter.limit("3/day")
-def submit_feedback(request:Request,website_rating:int=Form(...),community_rating:int=Form(...),message:str=Form(...),csrf:str=Form(...),db:Session=Depends(get_db)):
-    check_csrf(request,csrf); user=current_user(request,db)
+def submit_feedback(request:Request,website_rating:int=Form(...),community_rating:int=Form(...),message:str=Form(""),csrf:str=Form(...),db:Session=Depends(get_db)):
+    check_csrf(request,csrf)
     if website_rating not in range(1,6) or community_rating not in range(1,6): raise HTTPException(422,"Ratings must be between 1 and 5 stars")
     clean=message.strip()
-    if len(clean)<10 or len(clean)>1500: raise HTTPException(422,"Feedback must be between 10 and 1,500 characters")
-    db.add(Feedback(user_id=user.id,website_rating=website_rating,community_rating=community_rating,message=clean)); db.commit()
-    request.session["feedback_submitted"]=True
-    return RedirectResponse("/dashboard?feedback_received=1",303)
+    if len(clean)>1500: raise HTTPException(422,"Feedback must not exceed 1,500 characters")
+    # No account ID, session ID or IP address is stored with the response.
+    db.add(AnonymousFeedback(website_rating=website_rating,community_rating=community_rating,message=clean))
+    db.commit()
+    if "application/json" in request.headers.get("accept",""):
+        return JSONResponse({"ok":True})
+    return RedirectResponse("/home?feedback_received=1",303)
 
 
 @app.post("/settings/quit")
@@ -1297,7 +1300,11 @@ async def render_staff_panel(request:Request,q:str,db:Session,required:str,direc
     terminal_cutoff=datetime.now(timezone.utc)-FLIGHT_TERMINAL_GRACE
     flights=db.scalars(select(Flight).where(or_(Flight.status.in_([FlightStatus.SCHEDULED,FlightStatus.DELAYED]),Flight.updated_at>terminal_cutoff)).order_by(Flight.starts_at.desc()).limit(20)).all() if required in {"ADMIN","OWNER"} else []
     flight_logs=db.scalars(select(Flight).where(Flight.status.in_([FlightStatus.CANCELLED,FlightStatus.COMPLETED]),Flight.updated_at<=terminal_cutoff).order_by(Flight.updated_at.desc()).limit(100)).all() if required in {"ADMIN","OWNER"} else []
-    feedback=db.execute(select(Feedback,User).join(User,Feedback.user_id==User.id).order_by(Feedback.created_at.desc()).limit(50)).all() if required=="OWNER" else []
+    feedback=[]
+    if required=="OWNER":
+        feedback=[(row,None) for row in db.scalars(select(Feedback).order_by(Feedback.created_at.desc()).limit(50)).all()]
+        feedback.extend((row,None) for row in db.scalars(select(AnonymousFeedback).order_by(AnonymousFeedback.created_at.desc()).limit(50)).all())
+        feedback=sorted(feedback,key=lambda pair:pair[0].created_at,reverse=True)[:50]
     last_award=func.max(Transaction.created_at).label("last_award")
     directory_total=db.scalar(select(func.count(User.id)).where(User.account_status==Status.ACTIVE)) or 0
     directory_page=max(1,min(directory_page, max(1,(directory_total+23)//24)))
