@@ -54,8 +54,8 @@
               <span class="news-category">COMMUNITY NEWS</span>
               <time>{{ article.updated_at.strftime('%B %d, %Y') }}</time>
             </div>
-            <h3>{% for part in discord_news_parts(article.title) %}{% if part.url %}<img src="{{ part.url }}" alt=":{{ part.name }}:" width="24" height="24" style="display:inline-block;vertical-align:middle;object-fit:contain" loading="lazy">{% else %}{{ part.text }}{% endif %}{% endfor %}</h3>
-            <div class="news-announcement-text news-full-article">{% for part in discord_news_parts(article.body) %}{% if part.url %}<img src="{{ part.url }}" alt=":{{ part.name }}:" width="24" height="24" style="display:inline-block;vertical-align:middle;object-fit:contain" loading="lazy">{% else %}{{ part.text }}{% endif %}{% endfor %}</div>
+            <h3>{{ discord_news_html(article.title, mention_names, true) }}</h3>
+            <div class="news-announcement-text news-full-article">{{ discord_news_html(article.body, mention_names) }}</div>
             <p class="news-byline">Published by <strong>Delta Roblox Ownership</strong></p>
           </div>
           <aside class="news-side-panel">
