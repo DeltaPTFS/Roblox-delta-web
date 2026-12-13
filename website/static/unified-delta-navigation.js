@@ -9,6 +9,7 @@
 
   nav.addEventListener('toggle', () => {
     updateExpanded();
+    if (nav.open) nav.style.setProperty('--dr-menu-top', Math.max(0,Math.ceil(trigger.getBoundingClientRect().bottom+12))+'px');
     if (nav.open && account) account.open = false;
   });
   if (account) {
