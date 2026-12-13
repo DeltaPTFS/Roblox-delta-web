@@ -71,10 +71,10 @@
       {% else %}
       <a href="/login?mode=signup"><span>Link Roblox &amp; Activate SkyMiles</span><span aria-hidden="true">›</span></a>
       {% endif %}
-      <a href="/forms"><span>Forms &amp; Applications</span><span aria-hidden="true">›</span></a>
+      
       {% if panel_level in ("OWNER","ADMIN","STAFF") %}
         <span class="delta-account-subheading">STAFF OPERATIONS</span>
-        <a href="/forms/new"><span>Create New Form</span><span aria-hidden="true">›</span></a>
+        
         {% if panel_level == "OWNER" %}<a href="/owner"><span>Ownership Panel</span><span aria-hidden="true">›</span></a>{% endif %}
         {% if panel_level in ("OWNER","ADMIN") %}<a href="/admin"><span>Admin Operations</span><span aria-hidden="true">›</span></a>{% endif %}
         <a href="/staff"><span>Staff Workspace</span><span aria-hidden="true">›</span></a>
