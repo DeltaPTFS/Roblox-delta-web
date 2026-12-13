@@ -1,62 +1,14 @@
 {% extends "base.html" %}
 {% block title %}My SkyMiles Dashboard{% endblock %}
 {% block content %}
-{% include "_dashboard_nav.html" %}
-<div class="delta-dashboard-v2">
-  <section class="delta-dash-hero program-banner premium-banner" aria-label="SkyMiles overview">
-    <div class="delta-dash-hero-body">
-      <span class="eyebrow light"><span class="delta-status-light"></span> YOUR JOURNEY · ELEVATED</span>
-      <h1>Welcome aboard,<br><em>{{ user.discord_display_name }}.</em></h1>
-      <p>Your flights, miles, Medallion progress and community experiences—all in one personal flight deck.</p>
-      <div class="delta-dash-hero-tags">
-        <span><i></i> {% if role_sync_state == "synced" %}Discord synchronized{% elif role_sync_state == "error" %}Discord status cached{% else %}Discord connection pending{% endif %}</span>
-        <span>{{ user.tier.value }}</span>
-        <span>{{ "{:,}".format(user.miles_balance) }} miles ready</span>
-      </div>
-      <div class="delta-dash-hero-actions">
-        <a class="delta-premium-btn" href="/flights">Explore Flights <span aria-hidden="true">→</span></a>
-        <a class="delta-premium-outline" href="/miles">View My Status <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div class="delta-dash-hero-side" aria-hidden="true">
-      <img src="/static/delta-emblem.svg" alt="">
-      <div class="delta-flight-route"><b>ATL</b><span><i></i></span><b>SKY</b></div>
-      <span class="delta-route-caption">KEEP CLIMBING</span>
-    </div>
-  </section>
-
-  <section class="delta-dashboard-clock dashboard-clock flight-local-clock" data-live-clock aria-label="Your local time">
-    <div><span class="eyebrow">LOCAL OPERATIONS TIME</span><p>Your journey is always on schedule.</p></div>
-    <div class="delta-live-clock"><strong>--:--:--</strong><small>Detecting your timezone…</small></div>
-  </section>
-
-  <section class="dashboard-v2-grid grid dashboard-grid" aria-label="Your SkyMiles">
-    <article class="hero-card delta-balance-card">
-      <div class="delta-stat-upper"><span class="eyebrow light">YOUR SKYMILES</span><span class="delta-stat-emblem"><img src="/static/delta-emblem.svg" alt=""></span></div>
-      <div class="delta-stat-number">{{ "{:,}".format(user.miles_balance) }}</div>
-      <span class="delta-stat-label">AVAILABLE MILES</span>
-      <div class="delta-stat-card-foot"><span>{{ user.skymiles_number }}</span><strong>{{ user.tier.value }}</strong></div>
-      <a class="delta-card-link" href="/miles">View SkyMiles details <span aria-hidden="true">→</span></a>
-    </article>
-
-    <article class="card qualification-card delta-qualification-card">
-      <div class="delta-stat-upper"><span class="eyebrow">MEDALLION PROGRESS</span><span class="delta-progress-glyph" aria-hidden="true">◇</span></div>
-      <div class="delta-qualification-value qualification qualification-mqp"><div><strong>{{ "{:,}".format(user.medallion_qualifying_points) }}</strong><small>MEDALLION QUALIFYING POINTS</small></div></div>
-      <p>Your Medallion Status is based on your MQP total. Status enrollment opens after your first full membership day.</p>
-      <a class="delta-card-link" href="/miles">See qualification details <span aria-hidden="true">→</span></a>
-    </article>
-
-    <article class="card delta-identity-card">
-      <div class="delta-stat-upper"><span class="eyebrow">VERIFIED IDENTITY</span><span class="delta-verified-icon" aria-hidden="true">✓</span></div>
-      <div class="identity">
-        <img class="avatar" src="{{ user.roblox_avatar_url or '/static/avatar.svg' }}" alt="">
-        <div><h3>{{ user.roblox_display_name }}</h3><p>@{{ user.roblox_username }}</p></div>
-      </div>
-      <strong class="verified-text"><span aria-hidden="true">✓</span> VERIFIED COMMUNITY MEMBER</strong>
-      <a class="delta-card-link" href="/profile">Review linked accounts <span aria-hidden="true">→</span></a>
-    </article>
-  </section>
-
+<div class="sm-overview">
+<header class="sm-intro"><h1>My SkyMiles</h1><p>Welcome, {{ user.discord_display_name }}. Manage your membership, flights and rewards.</p></header>
+<section class="sm-account-summary" aria-label="SkyMiles account summary">
+<div><small>Available SkyMiles</small><strong>{{ "{:,}".format(user.miles_balance) }}</strong><small>SkyMiles number: {{ user.skymiles_number }}</small><p><a href="/activity">View mileage activity</a></p></div>
+<div class="sm-status-block"><small>Current membership</small><h2>{{ user.tier.value }}</h2><small>Medallion qualifying points</small><strong style="font-size:2rem">{{ "{:,}".format(user.medallion_qualifying_points) }}</strong><a href="/miles">View status and qualifications</a></div></section>
+<nav class="sm-shortcuts" aria-label="SkyMiles shortcuts"><a href="/flights">Book a flight <span aria-hidden="true">›</span></a><a href="/trips">My Trips <span aria-hidden="true">›</span></a><a href="/rewards">Rewards <span aria-hidden="true">›</span></a><a href="/profile">My profile <span aria-hidden="true">›</span></a></nav>
+<div class="sm-content-grid"><article class="card"><div class="section-head"><h2>Recent activity</h2><a href="/activity">View all</a></div>{% for t in transactions[:4] %}<div class="sm-activity-entry"><div><b>{{ t.description }}</b><small>{{ t.reference or t.type }}</small></div><strong class="{{ 'positive' if t.miles_change > 0 else 'negative' }}">{{ '+' if t.miles_change > 0 else '' }}{{ "{:,}".format(t.miles_change) }} miles</strong></div>{% else %}<p>No mileage activity yet.</p>{% endfor %}</article>
+<article class="card"><h2>Linked accounts</h2><div class="identity"><img class="avatar" src="{{ user.roblox_avatar_url or '/static/avatar.svg' }}" alt=""><div><h3>{{ user.roblox_display_name }}</h3><p>@{{ user.roblox_username }}</p></div></div><p>Discord: {{ user.discord_display_name }}</p><p>{% if role_sync_state == 'synced' %}Discord roles synchronized.{% elif role_sync_state == 'error' %}Showing cached Discord status.{% else %}Discord role refresh pending.{% endif %}</p><a href="/profile">Manage linked accounts</a></article></div>
   <section class="card" aria-labelledby="amex-membership-title" style="margin:24px 0;padding:24px">
     <div class="section-head"><div><span class="eyebrow">YOUR VIRTUAL AMEX MEMBERSHIP</span><h2 id="amex-membership-title">SkyMiles card benefits</h2></div><a href="/amex#compare">Compare cards</a></div>
     {% if amex_card %}
@@ -72,30 +24,8 @@
       <p>All benefits are virtual roleplay only. Contact Delta Leadership for eligible benefit fulfillment; recorded usage updates here.</p>
     {% else %}<p>No active AMEX card is registered. Contact Delta Leadership after linking your Discord and Roblox accounts.</p><a href="/amex">Explore virtual cards</a>{% endif %}
   </section>
-  <section class="delta-dashboard-lower">
-    <article class="card delta-activity-card">
-      <div class="section-head">
-        <div><span class="eyebrow">YOUR ACTIVITY</span><h2>Latest SkyMiles activity</h2><p>Every mile and reward is recorded on your account.</p></div>
-        <a class="delta-view-all" href="/activity">View all <span aria-hidden="true">→</span></a>
-      </div>
-      {% for t in transactions[:4] %}
-      <div class="row delta-activity-row">
-        <span class="delta-timeline-dot" aria-hidden="true"></span>
-        <div><b>{{ t.description }}</b><small>{{ t.reference or t.type }}</small></div>
-        <strong class="{{ 'positive' if t.miles_change > 0 else 'negative' }}">{{ '+' if t.miles_change > 0 else '' }}{{ "{:,}".format(t.miles_change) }} Miles</strong>
-      </div>
-      {% else %}<p class="empty">Your first miles activity will appear here after your next journey.</p>{% endfor %}
-    </article>
-    <article class="book-home-card delta-next-flight">
-      <div class="delta-next-flight-art" aria-hidden="true"></div>
-      <div><span class="eyebrow light">READY FOR DEPARTURE</span>
-        <h2>Where to next?</h2><p>Explore upcoming hosted flights, reserve your seat and keep climbing through the skies.</p>
-      </div>
-      <div class="delta-next-flight-actions">
-        <a class="button primary" href="/flights">Book a Flight</a>
-        <a href="/trips" class="delta-premium-outline">My Trips <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-  </section>
+
+<div class="sm-content-grid"><article class="card sm-flight-card"><img src="/static/gallery/delta-centennial.webp" alt="Delta aircraft" loading="lazy"><div><h2>Plan your next virtual flight</h2><p>Browse departures and reserve your seat.</p><a class="button primary" href="/flights">View flight schedule</a></div></article><article class="card sm-flight-card"><img src="/static/partnerships/delta-virgin-tails.jpg" alt="Delta and Virgin Atlantic aircraft tails" loading="lazy"><div><h2>Our airline partners</h2><p>Explore community partnerships and announcements.</p><a href="/partnerships">Discover partnerships</a></div></article></div>
+<p>SkyMiles and card benefits are virtual community features only.</p>
 </div>
 {% endblock %}
